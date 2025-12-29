@@ -32,16 +32,22 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun ToDoListScreenRoot(
-    onToDoClick: (ToDoItem) -> Unit
+    onToDoClick: (Int) -> Unit
 ) {
-    val viewModel: ToDoListViewModel = viewModel()
+    // for KMM project, calling just viewmodel() doesn't work and the
+    // corresponding viewmodel needs to be explicitly initialized as per this video.
+    // else android works fine, however iOS crashes.
+    // https://youtu.be/G_e9XL5tI6U?si=Bj5wHNz03VvuBCGF&t=2315
+    val viewModel: ToDoListViewModel = viewModel {
+        ToDoListViewModel()
+    }
     val uiState by viewModel.uiState.collectAsState()
 
     ToDoListScreen(
         uiState = uiState,
         onEvent = {
             if (it is ToDoListEvent.OnToDoClick) {
-                onToDoClick(it.toDoItem)
+                onToDoClick(it.toDoItem.id)
             } else viewModel.onEvent(it)
         }
     )

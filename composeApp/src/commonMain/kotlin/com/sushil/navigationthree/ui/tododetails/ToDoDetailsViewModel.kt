@@ -1,7 +1,6 @@
 package com.sushil.navigationthree.ui.tododetails
 
 import androidx.lifecycle.ViewModel
-import com.sushil.navigationthree.ui.todolist.ToDoItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -9,6 +8,15 @@ import kotlinx.coroutines.flow.asStateFlow
 class ToDoDetailsViewModel(
     private val toDoId: Int
 ): ViewModel() {
+
+    init {
+        println("ToDoDetailsViewModel initialized with toDoId: $toDoId")
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        println("ToDoDetailsViewModel cleared with toDoId: $toDoId")
+    }
 
     private val _uiState = MutableStateFlow(ToDoDetailsUiState(toDoId = toDoId))
     val uiState: StateFlow<ToDoDetailsUiState> = _uiState.asStateFlow()
