@@ -1,4 +1,4 @@
-package com.sushil.navigationthree.ui.todolist
+package com.sushil.navigationthree.features.todolist
 
 data class ToDoListUiState(
     val toDos: List<ToDoItem> = emptyList(),

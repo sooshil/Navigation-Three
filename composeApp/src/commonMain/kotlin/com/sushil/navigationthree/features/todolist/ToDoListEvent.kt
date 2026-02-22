@@ -1,4 +1,4 @@
-package com.sushil.navigationthree.ui.todolist
+package com.sushil.navigationthree.features.todolist
 
 sealed class ToDoListEvent {
     data class AddToDo(val title: String) : ToDoListEvent()

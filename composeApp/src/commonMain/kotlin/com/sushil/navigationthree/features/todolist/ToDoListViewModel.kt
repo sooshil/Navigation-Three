@@ -1,4 +1,4 @@
-package com.sushil.navigationthree.ui.todolist
+package com.sushil.navigationthree.features.todolist
 
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

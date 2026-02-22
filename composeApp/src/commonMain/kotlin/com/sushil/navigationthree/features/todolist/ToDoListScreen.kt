@@ -1,4 +1,4 @@
-package com.sushil.navigationthree.ui.todolist
+package com.sushil.navigationthree.features.todolist
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

@@ -8,8 +8,8 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
-import com.sushil.navigationthree.ui.tododetails.ToDoDetailsScreenRoot
-import com.sushil.navigationthree.ui.todolist.ToDoListScreenRoot
+import com.sushil.navigationthree.features.tododetails.ToDoDetailsScreenRoot
+import com.sushil.navigationthree.features.todolist.ToDoListScreenRoot
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 

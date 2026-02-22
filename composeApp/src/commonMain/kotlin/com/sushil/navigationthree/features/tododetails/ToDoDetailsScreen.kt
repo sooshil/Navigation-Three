@@ -1,4 +1,4 @@
-package com.sushil.navigationthree.ui.tododetails
+package com.sushil.navigationthree.features.tododetails
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
