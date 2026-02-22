@@ -2,8 +2,8 @@ package com.sushil.navigationthree.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
-import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
@@ -33,28 +33,21 @@ fun Navigation() {
             rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
         ),
-        entryProvider = { key ->
-            when (key) {
-                is Route.ToDoList -> {
-                    NavEntry(key) {
-                        ToDoListScreenRoot(
-                            onToDoClick = {
-                                backStack.add(Route.ToDoDetails(it))
-                            }
-                        )
+        entryProvider = entryProvider {
+            entry<Route.ToDoList> {
+                ToDoListScreenRoot(
+                    onToDoClick = {
+                        backStack.add(Route.ToDoDetails(it))
                     }
-                }
-                is Route.ToDoDetails -> {
-                    NavEntry(key) {
-                        ToDoDetailsScreenRoot(
-                            toDoId = key.todoId,
-                            onBack = {
-                                backStack.remove(it)
-                            }
-                        )
+                )
+            }
+            entry<Route.ToDoDetails> {
+                ToDoDetailsScreenRoot(
+                    toDoId = it.todoId,
+                    onBack = {
+                        backStack.remove(it)
                     }
-                }
-                else -> error("Unknown NavKey: $key")
+                )
             }
         }
     )

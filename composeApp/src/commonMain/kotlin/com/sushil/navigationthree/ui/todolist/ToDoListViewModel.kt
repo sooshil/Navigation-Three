@@ -7,17 +7,23 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlin.random.Random
 
-class ToDoListViewModel: ViewModel() {
+class ToDoListViewModel : ViewModel() {
 
     private val _uiState = MutableStateFlow(ToDoListUiState())
     val uiState: StateFlow<ToDoListUiState> = _uiState.asStateFlow()
 
     init {
+        println("ToDoListViewModel initialized")
         _uiState.value = ToDoListUiState(
-            toDos = (1..30).map {
+            toDos = (1..10).map {
                 ToDoItem(it, "To-Do #$it", Random.nextBoolean())
             }
         )
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        println("ToDoListViewModel cleared")
     }
 
     fun onEvent(event: ToDoListEvent) {
@@ -34,6 +40,7 @@ class ToDoListViewModel: ViewModel() {
                     )
                 }
             }
+
             is ToDoListEvent.DeleteToDo -> {
                 _uiState.update { currentState ->
                     currentState.copy(
@@ -41,6 +48,7 @@ class ToDoListViewModel: ViewModel() {
                     )
                 }
             }
+
             is ToDoListEvent.ToggleToDoCompletion -> {
                 _uiState.update { currentState ->
                     val updatedList = currentState.toDos.map {
